@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Puter.js Debug</title>
+    <script src="https://js.puter.com/v2/"></script>
+</head>
+
+<body>
+    <h1>Testing puter.ai.txt2img...</h1>
+    <div id="result">Running...</div>
+    <div id="error-log" style="color:red; font-family: monospace; white-space: pre-wrap;"></div>
+
+    <script>
+        async function runTest() {
+            try {
+                if (typeof puter === 'undefined') {
+                    throw new Error("puter object is undefined. Script failed to load.");
+                }
+                if (!puter.ai || !puter.ai.txt2img) {
+                    throw new Error("puter.ai.txt2img is not a function.");
+                }
+
+                const imgElement = await puter.ai.txt2img("A simple red apple");
+
+                document.getElementById('result').innerText = "Success! Image generated.";
+                document.body.appendChild(imgElement);
+            } catch (err) {
+                console.error("PUTER TEST ERROR:", err);
+                document.getElementById('result').innerText = "Failed ❌";
+                document.getElementById('error-log').innerText = err.toString() + "\n" + (err.stack || "");
+            }
+        }
+
+        // Wait for puter.js to fully load
+        window.onload = () => {
+            setTimeout(runTest, 1000);
+        };
+    </script>
+</body>
+
+</html>
